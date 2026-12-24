@@ -169,7 +169,7 @@ dt{width:76px;display:flex;align-items:center;gap:5px;color:var(--mute);font-siz
 <div class="form"><input type="text" id="pnick" placeholder="캐럿 별명을 입력해주세요" maxlength="20" autocomplete="off" aria-label="별명"><input type="text" id="pcap" placeholder="사진 설명 (선택)" maxlength="100" autocomplete="off" aria-label="사진 설명">
 <div class="row"><label class="btn ghost sm"><svg class="ic"><use href="#i-image"/></svg>사진 선택<input type="file" id="pfile" accept="image/*" hidden></label><span id="ppv"></span></div>
 <div class="row" style="justify-content:flex-end"><button class="btn" id="ppost"><svg class="ic"><use href="#i-send"/></svg>사진 올리기</button></div></div>
-<div class="admin-bar"><span id="padminNote"></span><button class="btn ghost sm" id="adminBtn2"><svg class="ic"><use href="#i-lock"/></svg><span>관리자 권한</span></button></div>
+<div class="admin-bar"><span id="padminNote"></span><button class="btn ghost sm" id="adminBtn2"><svg class="ic"><use href="#i-lock"/></svg><span>관리자 모드</span></button></div>
 <div id="pgrid"></div><div class="pager" id="ppager"></div></section>
 <section id="guestbook"><h2><svg class="ic"><use href="#i-mail"/></svg> CARAT GUESTBOOK</h2><p class="lead" style="margin-bottom:10px">세븐틴과 캐럿에게 전하고 싶은 말을 남겨주세요!</p>
 <p class="note-info">※ 별명만 입력해주세요. 전화번호, 주소, 이메일 등 개인정보는 작성하지 마세요.</p>
@@ -181,9 +181,9 @@ dt{width:76px;display:flex;align-items:center;gap:5px;color:var(--mute);font-siz
 <div class="row"><label class="btn ghost sm"><svg class="ic"><use href="#i-image"/></svg>사진 추가<input type="file" id="newFile" accept="image/*" hidden></label><span id="newPv"></span></div>
 <div class="row" style="justify-content:flex-end"><button class="btn" id="post"><svg class="ic"><use href="#i-send"/></svg>방명록 등록하기</button></div>
 </div>
-<div class="admin-bar"><span id="adminNote"></span><button class="btn ghost sm" id="adminBtn"><svg class="ic"><use href="#i-lock"/></svg><span>관리자 권한</span></button></div>
+<div class="admin-bar"><span id="adminNote"></span><button class="btn ghost sm" id="adminBtn"><svg class="ic"><use href="#i-lock"/></svg><span>관리자 모드</span></button></div>
 <div id="board"></div><div class="pager" id="pager"></div></section>
-<footer><b><svg class="ic"><use href="#i-gem"/></svg> SEVENTEEN &amp; CARAT FOREVER <svg class="ic"><use href="#i-gem"/></svg></b>CARAT FANPAGE<div class="credit"><p class="maker">제작자 <strong>이루비</strong></p><p class="contact">문의 - 트위터: <a href="https://twitter.com/wooziee0526" target="_blank" rel="noopener noreferrer">@wooziee0526</a></p><p class="helpers-t">제작 도와준 사람들</p><p class="helpers">뿌이로그 · 잠사묘 · 겸둥이 · 고양이 생선 · 링 · 뾰달 · 욜로랄라 · 금잔홉챠 · 맹쿠 · 히뽀 · 뀨카츠</p></div></footer>
+<footer><b><svg class="ic"><use href="#i-gem"/></svg> SEVENTEEN &amp; CARAT FOREVER <svg class="ic"><use href="#i-gem"/></svg></b>CARAT FANPAGE<div class="credit"><p class="maker">제작자 <strong>이루비</strong></p><p class="contact">문의 - 트위터: <a href="https://twitter.com/wooziee0526" target="_blank" rel="noopener noreferrer">@wooziee0526</a></p><p class="contact">배너 영상 제작자 - 뿌이로그</p><p class="helpers-t">제작 도와준 사람들</p><p class="helpers">뿌이로그 · 잠사묘 · 겸둥이 · 고양이 생선 · 링 · 뾰달 · 욜로랄라 · 금잔홉챠 · 뀨카츠 · 루시 · 하니는미지수 · 슈랑녀</p></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="pf" id="pf" role="dialog" aria-modal="true" aria-labelledby="pfName">
 <div class="pf-top"><span class="pf-brand">SEVENTEEN · CARAT PROFILE</span><button class="btn ghost sm" id="pfClose"><svg class="ic"><use href="#i-left"/></svg>멤버 목록</button><div id="pfNav"></div></div>
@@ -237,8 +237,8 @@ async function render(){
  try{cache=await GB.list()}catch(e){toast('방명록을 불러오지 못했어요.')}
  b.replaceChildren();
  const pages=Math.min(MAX_PAGES,Math.max(1,Math.ceil(cache.length/PER_PAGE)));if(page>pages)page=pages;
- $('#adminNote').textContent=adm?'관리자 모드가 켜져 있어 모든 방명록을 삭제할 수 있어요.':'작업자는 관리자 권한으로 모든 글을 삭제할 수 있어요.';
- $('#adminBtn').lastElementChild.textContent=adm?'관리자 모드 종료':'관리자 권한';
+ $('#adminNote').textContent=adm?'관리자 모드가 켜져 있어 모든 방명록을 삭제할 수 있어요.':'작업자는 관리자 모드으로 모든 글을 삭제할 수 있어요.';
+ $('#adminBtn').lastElementChild.textContent=adm?'관리자 모드 종료':'관리자 모드';
  if(!cache.length){const p=document.createElement('p');p.className='empty-msg';p.textContent='아직 붙어 있는 포스트잇이 없어요. 첫 번째 응원 메시지를 남겨주세요!';b.appendChild(p)}
  cache.slice((page-1)*PER_PAGE,page*PER_PAGE).forEach(x=>{
   const d=document.createElement('div');d.className='g c-'+(COLORS[x.color]?x.color:'yellow');
@@ -275,7 +275,7 @@ function edit(id){
   try{await GB.put(y);m.close();render();toast('수정했어요.')}catch(e){fail(e)}}}
 $('#adminBtn').onclick=()=>{
  if(isAdmin()){auth=null;saveAuth();sessionStorage.removeItem('caratGuestbookAdminMode');render();return}
- const m=modal('<h3>관리자 권한 확인</h3><p style="font-size:14px;color:var(--mute)">관리자 비밀번호를 입력해주세요.</p><input type="password" id="ap" placeholder="비밀번호 입력" autocomplete="current-password" aria-label="관리자 비밀번호"><p class="err" id="ae"></p><div class="row"><button class="btn ghost" data-n>취소</button><button class="btn" data-y>확인</button></div>');
+ const m=modal('<h3>관리자 모드 확인</h3><p style="font-size:14px;color:var(--mute)">관리자 비밀번호를 입력해주세요.</p><input type="password" id="ap" placeholder="비밀번호 입력" autocomplete="current-password" aria-label="관리자 비밀번호"><p class="err" id="ae"></p><div class="row"><button class="btn ghost" data-n>취소</button><button class="btn" data-y>확인</button></div>');
  const i=m.querySelector('#ap'),bad=()=>{m.querySelector('#ae').textContent='비밀번호가 올바르지 않습니다. 다시 입력해주세요.';i.value='';i.focus()};
  const go=async()=>{
   if(cloud){try{const d=await J('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+CLOUD.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:CLOUD.adminEmail,password:i.value,returnSecureToken:true})});
@@ -302,7 +302,7 @@ $('#ppost').onclick=async()=>{const nickname=$('#pnick').value.trim(),caption=$(
  lastNick=nickname;$('#pcap').value='';pPhoto='';$('#pfile').value='';pnew();ppage=1;renderPhotos();toast('사진이 올라갔어요!')};
 function drawPhotos(){
  const adm=isAdmin(),g=$('#pgrid');g.replaceChildren();lastAdm=adm;
- $('#padminNote').textContent=adm?'관리자 모드가 켜져 있어 모든 사진과 댓글을 수정·삭제할 수 있어요.':'';$('#adminBtn2').lastElementChild.textContent=adm?'관리자 모드 종료':'관리자 권한';
+ $('#padminNote').textContent=adm?'관리자 모드가 켜져 있어 모든 사진과 댓글을 수정·삭제할 수 있어요.':'';$('#adminBtn2').lastElementChild.textContent=adm?'관리자 모드 종료':'관리자 모드';
  const pages=Math.max(1,Math.ceil(pph.length/PP));if(ppage>pages)ppage=pages;
  if(!pph.length)g.appendChild(h_('p','empty-msg','아직 올라온 사진이 없어요. 첫 번째 사진을 올려주세요!'));
  pph.slice((ppage-1)*PP,ppage*PP).forEach(x=>{
